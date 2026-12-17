@@ -14,6 +14,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - run: pip install -e .[dev]
+      - run: python examples/build_example.py
       - run: pytest -q
       - name: Example run (expects incidents, so exit 1 is the pass condition)
         run: |

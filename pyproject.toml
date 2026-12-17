@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "accesshunt"
+version = "0.1.0"
+description = "Find attack traffic in nginx/Apache access logs: injection probes, scanners, credential stuffing and error spikes, with evidence lines."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Nikhil Bhatt" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+accesshunt = "accesshunt.cli:main"
+
+[tool.setuptools]
+packages = ["accesshunt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
